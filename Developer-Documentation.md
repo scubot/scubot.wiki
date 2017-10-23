@@ -48,5 +48,18 @@ This property is currently unused but will become part of the help module and sh
 This property is used by the help module in order to provide usage information to the user, this should should state what commands your module takes and how it responds (it is recommended to include examples)
 ### trigger\_string
 This is the string that your module will listen for when a message is received.
-### loaded_modules
+### loaded\_modules
 This property is a list of all the currently loaded modules, and can be used for accessing other modules or checking dependencies.
+### has\_background\_loop
+This defines whether the module has a background loop that needs to be added to the event loop
+### parse\_command(message, client)
+This is where code for handling messages goes, it only gets run if the message strts with the modules trigger\_string, the client parameter allows for the sending of messages in response or other tasks, see discord.py documentation for more details.
+### background\_loop(client)
+This is for creating loops for running in the background, an scafhold of a loop function is as follows:
+``` Python
+async def background_loop(self, client):
+    await client.wait_until_ready()
+    while not client.is_closed:
+        # loop content goes here
+```
+If using a loop make sure to set has\_background\_loop to `True` in the module class.

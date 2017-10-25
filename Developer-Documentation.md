@@ -52,6 +52,8 @@ This is the string that your module will listen for when a message is received.
 This property is a list of all the currently loaded modules, and can be used for accessing other modules or checking dependencies.
 ### has\_background\_loop
 This defines whether the module has a background loop that needs to be added to the event loop
+### module_db
+This is a [TinyDB](https://pypi.python.org/pypi/tinydb) object that links to `./modules/databases/<module name>.json` and is used for a modules permanent storage.
 ### parse\_command(message, client)
 This is where code for handling messages goes, it only gets run if the message strts with the modules trigger\_string, the client parameter allows for the sending of messages in response or other tasks, see discord.py documentation for more details.
 ### background\_loop(client)
@@ -63,3 +65,9 @@ async def background_loop(self, client):
         # loop content goes here
 ```
 If using a loop make sure to set has\_background\_loop to `True` in the module class.
+
+## FAQ
+### My module doesn't work!
+You should debug your module. The bot itself is written to be as barebones as possible, so the only thing that should go wrong are the modules. If you still think that the bot is broken, start an issue.
+### I made a module and I'd like it to be included in the default modules!
+Send a PR in and it'll be looked at.
